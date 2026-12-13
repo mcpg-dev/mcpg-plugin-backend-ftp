@@ -34,6 +34,8 @@ enum FtpSession {
 /// default.
 fn rustls_client_config() -> Result<Arc<ClientConfig>, String> {
     let roots = RootCertStore::from_iter(webpki_roots::TLS_SERVER_ROOTS.iter().cloned());
+    // Deprecated only for its lack of post-quantum key exchange; ring is the enabled provider.
+    #[allow(deprecated)]
     let config = ClientConfig::builder_with_provider(Arc::new(
         tokio_rustls::rustls::crypto::ring::default_provider(),
     ))
