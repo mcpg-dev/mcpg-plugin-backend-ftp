@@ -30,14 +30,12 @@ enum FtpSession {
 }
 
 /// Build a rustls `ClientConfig` over the webpki Mozilla trust anchors. The
-/// ring provider is named: a build that links both rustls providers has no
-/// default.
+/// aws-lc-rs provider is named: a build that links both rustls providers has
+/// no default.
 fn rustls_client_config() -> Result<Arc<ClientConfig>, String> {
     let roots = RootCertStore::from_iter(webpki_roots::TLS_SERVER_ROOTS.iter().cloned());
-    // Deprecated only for its lack of post-quantum key exchange; ring is the enabled provider.
-    #[allow(deprecated)]
     let config = ClientConfig::builder_with_provider(Arc::new(
-        tokio_rustls::rustls::crypto::ring::default_provider(),
+        tokio_rustls::rustls::crypto::aws_lc_rs::default_provider(),
     ))
     .with_safe_default_protocol_versions()
     .map_err(|e| format!("FTPS TLS configuration: {e}"))?

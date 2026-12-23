@@ -3,7 +3,7 @@
 //! Implements [`FtpBackendPlugin`] — `BackendPlugin` for `kind: "ftp"`.
 //! `op: list` lists a directory, `op: get` reads a file, `op: put` writes a
 //! file, over FTP with explicit AUTH-TLS (FTPS) required by default
-//! (suppaftp on a pure-Rust rustls/ring stack). The target path comes from
+//! (suppaftp on a pure-Rust rustls/aws-lc-rs stack). The target path comes from
 //! the call arguments (with `..` rejected), joined under the
 //! operator-configured `path` base. Structurally mirrors the sftp backend;
 //! protocol machinery lives in [`ftp`] + [`envelope`].
